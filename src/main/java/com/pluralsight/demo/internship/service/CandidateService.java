@@ -5,6 +5,7 @@ import com.pluralsight.demo.internship.repository.CandidateRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 @Service
@@ -46,5 +47,9 @@ public class CandidateService {
         return candidateRepository.findAll().stream()
                 .filter(c -> c.getFieldOfStudy().equalsIgnoreCase(fieldOfStudy))
                 .collect(Collectors.toList());
+    }
+
+    public List<Candidate> searchByName(String name){
+        return candidateRepository.findByNameContaining(name);
     }
 }

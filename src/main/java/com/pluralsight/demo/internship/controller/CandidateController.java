@@ -58,4 +58,13 @@ public class CandidateController {
         return ResponseEntity.noContent().build();
     }
 
+    @GetMapping("/Search/name/{name}")
+    public ResponseEntity<List<Candidate>> searchByName(@PathVariable String name){
+        // Call the service and return the result
+        List<Candidate> candidates = candidateService.searchByName(name);
+        return ResponseEntity.ok(candidates);
+    }
+
+
+
 }
